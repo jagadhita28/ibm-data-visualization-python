@@ -6,4 +6,4 @@
 | 2 | Basic and Specialized Visualization Tools | **Done** |
 | 3 | Advanced Visualization and Geospatial Data | **Done** |
 | 4 | Dashboards with Plotly and Dash | **Done** |
-| Final | Final Assignment | *On progress* |
+| Final | Final Assignment | **Done** |
