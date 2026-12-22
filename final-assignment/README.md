@@ -199,26 +199,20 @@ Kedua dataset dibaca langsung dari URL yang dihosting IBM Skills Network, sehing
 
 ---
 
-## Keterbatasan dan Masalah yang Diketahui
+## Keterbatasan dan Catatan
 
-Bagian ini mencatat hal-hal yang perlu diperhatikan pembaca dan perlu dibereskan sebelum repositori dipublikasikan sebagai portofolio.
+Bug pada dashboard otomotif dan kekeliruan interpretasi pada notebook 04 telah diperbaiki. Catatan berikut masih berlaku.
 
-**Masalah pada kode**
+**Catatan pada dashboard**
 
-1. `05_dashboard_automobile_sales.py` dan sel TASK 2.6 pada notebook 05 memiliki tiga cacat pada cabang Recession Period Statistics:
-   - Grafik pertama memakai `y="Automobiles_Sales"` (ada huruf "s" berlebih). Kolom tersebut tidak ada, sehingga Plotly melempar `ValueError` dan seluruh laporan resesi gagal tampil.
-   - Blok `return` memakai `R_chart2` dua kali dan tidak menyertakan `R_chart4` (grafik pengaruh pengangguran).
-   - Grafik "Total Monthly Automobile Sales" pada laporan tahunan memakai `.mean()`, padahal judulnya menyebut total. Agregasi yang sesuai adalah `.sum()`.
-2. Dropdown tahun dan catatan skenario menyebut rentang 1980-2013, sedangkan data berakhir pada 2023 dan dropdown berisi 1980 sampai 2023.
-3. Fungsi callback tidak mengembalikan nilai bila jenis laporan sudah dipilih tetapi tahun belum. Nilai `None` yang dikembalikan aman, tetapi tidak memberi umpan balik kepada pengguna.
+1. Dropdown tahun dan catatan skenario menyebut rentang 1980-2013, sedangkan data berakhir pada 2023 dan dropdown berisi 1980 sampai 2023. Rentang pada dropdown mengikuti data.
+2. Callback tidak memberi umpan balik kepada pengguna bila jenis laporan sudah dipilih tetapi tahun belum. Nilai `None` yang dikembalikan aman, tetapi area grafik tampil kosong.
 
-**Masalah interpretasi**
+**Catatan interpretasi**
 
-1. Kesimpulan pada TASK 1.10 menulis penjualan sebagai "USD". Kolom `Automobile_Sales` berisi jumlah kendaraan terjual, bukan nilai uang. Selain itu, kolom `City` dipetakan ke nama negara bagian AS, sehingga sebutan "kota" pada kesimpulan kurang tepat.
-2. Perbandingan total belanja iklan pada TASK 1.7 (1.050.915,6 saat resesi dan 5.031.103,0 saat non-resesi) tidak setara karena jumlah barisnya berbeda (474 dan 1.638 baris). Rata-rata per baris adalah sekitar 2.217 untuk resesi dan 3.072 untuk non-resesi. Selisihnya tetap ada, tetapi jauh lebih kecil daripada selisih total.
-3. Seluruh kesimpulan hubungan antar variabel berasal dari pembacaan grafik. Koefisien korelasi, uji hipotesis, dan kontrol terhadap variabel pengganggu belum dihitung. Data otomotif pada kursus ini juga bersifat sintetis (kolom `Consumer_Confidence` dideskripsikan sebagai indeks sintetis), sehingga temuannya tidak dapat digeneralisasi ke pasar nyata.
+1. Seluruh kesimpulan hubungan antar variabel berasal dari pembacaan grafik. Koefisien korelasi, uji hipotesis, dan kontrol terhadap variabel pengganggu belum dihitung. Data otomotif pada kursus ini juga bersifat sintetis (kolom `Consumer_Confidence` dideskripsikan sebagai indeks sintetis), sehingga temuannya tidak dapat digeneralisasi ke pasar nyata.
 
-**Masalah penamaan berkas**
+**Catatan penamaan berkas**
 
 - `histogram-legend-dist-mean-fire-brightness-regions.png` sebenarnya berisi pie chart.
 - `scatter-mean-estimated-fire-radiative-vs-confidence.png` berisi regplot (sebaran dengan garis regresi).
@@ -231,7 +225,6 @@ Bagian ini mencatat hal-hal yang perlu diperhatikan pembaca dan perlu dibereskan
 
 - Memisahkan dashboard menjadi modul `data.py`, `figures.py`, `layout.py`, dan `callbacks.py` agar mudah dirawat.
 - Menambahkan koefisien korelasi dan interval kepercayaan pada analisis hubungan iklan, kepercayaan konsumen, harga, dan penjualan.
-- Mengganti agregasi total dengan rata-rata per periode saat membandingkan resesi dan non-resesi.
 - Menambahkan `requirements.txt` dengan versi terkunci dan penyimpanan salinan lokal dataset agar proyek dapat dijalankan tanpa bergantung pada URL eksternal.
 - Mengubah dashboard otomotif menjadi versi Dash Mantine Components agar konsisten dengan notebook 03.
 
