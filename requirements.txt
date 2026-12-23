@@ -1,0 +1,25 @@
+# Lingkungan notebook
+jupyterlab==4.7.0
+ipykernel==7.4.0
+
+# Modul 1 dan 2: pengolahan data dan visualisasi dasar
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+openpyxl==3.1.5
+
+# Modul 2: Plotly Express dan ekspor gambar (treemap, pivot chart)
+plotly==7.2.0
+kaleido==1.5.2
+nbformat==5.11.1
+
+# Modul 3: visualisasi lanjutan dan geospasial (juga dipakai final assignment)
+seaborn==0.13.2
+wordcloud==1.9.6
+pywaffle==1.2.0
+pillow==13.0.0
+folium==1.0.0
+
+# Modul 4 dan final assignment: dashboard
+dash==4.5.2
+dash-mantine-components==3.1.0
